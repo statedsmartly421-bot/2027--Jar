@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Predictions Jar</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #ffffff;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-tag {
+      align-self: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      padding: 4px 12px;
+      background: #fff8d6;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .sub {
+      margin: 0;
+      text-align: center;
+      font-size: 14px;
+      color: #444444;
+      line-height: 1.4;
+    }
+
+    .box {
+      border: 2.5px solid #111111;
+      border-radius: 20px;
+      padding: 16px;
+      background: #ffffff;
+      box-shadow: 4px 4px 0 #111111;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      font-size: 16px;
+      font-family: inherit;
+      color: #111111;
+      background: #ffffff;
+      border: 2px solid #111111;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      border: 2.5px solid #111111;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #111111;
+      transition: transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111111;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-yellow { background: #ffe066; color: #111111; }
+    .btn-white  { background: #ffffff; color: #111111; }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cd-cell {
+      border: 2px solid #111111;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .cd-num { font-size: 18px; font-weight: 900; }
+    .cd-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #555; }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border: 2.5px solid #111111;
+      border-radius: 18px;
+      background: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#jarCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas#jarCanvas:active { cursor: grabbing; }
+
+    .hint {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: #333;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #111111;
+      border-radius: 999px;
+      padding: 3px 10px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .count-line {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      margin: 10px 0 12px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2.5px solid #111111;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      outline: 3px solid #111111;
+      outline-offset: 2px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .paper-note {
+      border: 2px solid #111111;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 3px 3px 0 #111111;
+      color: #111111;
+      font-size: 14px;
+      line-height: 1.38;
+    }
+
+    .paper-from {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111111;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="top-tag">2027 Predictions Jar</div>
+
+    <!-- CREATE VIEW -->
+    <section id="createView" class="stack">
+      <h1>Make Your 2027 Jar</h1>
+      <p class="sub">Share the link on your IG Story. Friends spin the jar and drop sealed paper notes.</p>
+
+      <div class="box">
+        <label for="ownerName">Your Name</label>
+        <input id="ownerName" type="text" maxlength="28" placeholder="e.g. Joseph" />
+
+        <label for="unlockPreset">Unlock Date</label>
+        <select id="unlockPreset">
+          <option value="2027-01-01">Jan 1, 2027 (New Year's Day)</option>
+          <option value="2027-12-31">Dec 31, 2027</option>
+          <option value="custom">Custom date…</option>
+        </select>
+
+        <div id="customDateWrap" class="hidden">
+          <label for="customDate">Pick Date</label>
+          <input id="customDate" type="date" />
+        </div>
+
+        <button id="createBtn" class="btn btn-yellow">Create My Jar</button>
+      </div>
+    </section>
+
+    <!-- JAR VIEW -->
+    <section id="jarView" class="stack hidden">
+      <h1 id="jarTitle">Loading Jar…</h1>
+      <p id="jarSub" class="sub"></p>
+
+      <div class="box">
+        <div class="countdown">
+          <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-lbl">Hrs</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdMins">0</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdSecs">0</div><div class="cd-lbl">Sec</div></div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="jarCanvas"></canvas>
+          <div class="hint">Drag jar to spin · Tap sky for fireworks</div>
+        </div>
+
+        <div class="count-line" id="noteCount">0 paper notes inside</div>
+
+        <div class="stack" id="jarActions">
+          <button id="openNoteBtn" class="btn btn-yellow">Drop a Paper Note</button>
+          <button id="copyLinkBtn" class="btn btn-white">Copy Link for IG Story</button>
+        </div>
+      </div>
+
+      <!-- NOTE FORM -->
+      <div id="noteFormCard" class="box hidden">
+        <label for="noteText">Write a 2027 prediction</label>
+        <textarea id="noteText" maxlength="240" placeholder="I predict you're gonna..."></textarea>
+
+        <label for="noteFrom">From (optional)</label>
+        <input id="noteFrom" type="text" maxlength="24" placeholder="Anonymous" />
+
+        <label>Paper Color</label>
+        <div class="swatches" id="swatchRow">
+          <button type="button" class="swatch active" data-color="#fff3a1" style="background:#fff3a1"></button>
+          <button type="button" class="swatch" data-color="#ffd6e7" style="background:#ffd6e7"></button>
+          <button type="button" class="swatch" data-color="#d0ebff" style="background:#d0ebff"></button>
+          <button type="button" class="swatch" data-color="#d3f9d8" style="background:#d3f9d8"></button>
+          <button type="button" class="swatch" data-color="#e5dbff" style="background:#e5dbff"></button>
+        </div>
+
+        <div class="stack">
+          <button id="submitNoteBtn" class="btn btn-yellow">Fold & Seal Note</button>
+          <button id="cancelNoteBtn" class="btn btn-white">Cancel</button>
+        </div>
+      </div>
+
+      <!-- AFTER SUBMIT -->
+      <div id="successCard" class="box hidden">
+        <h2 style="margin:0 0 6px; text-align:center; font-size:20px;">Note Sealed Inside</h2>
+        <p class="sub" style="margin-bottom:12px;">It’s folded up in the jar until unlock day.</p>
+        <div class="stack">
+          <button id="makeOwnBtn" class="btn btn-yellow">Make Your Own 2027 Jar</button>
+          <button id="dropAnotherBtn" class="btn btn-white">Drop Another Note</button>
+        </div>
+      </div>
+
+      <!-- UNLOCKED NOTES -->
+      <div id="revealedCard" class="box hidden">
+        <h2 style="margin:0; text-align:center; font-size:20px;">Jar Unlocked</h2>
+        <div class="notes-list" id="notesList"></div>
+      </div>
+
+      <button id="footerMakeOwnBtn" class="btn btn-white">Make Your Own 2027 Jar</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyByDFXG9DY69TdXI4XtlvNIuBsXytS40Vs",
+      authDomain: "predictions-2027-ad685.firebaseapp.com",
+      databaseURL: "https://predictions-2027-ad685-default-rtdb.firebaseio.com",
+      projectId: "predictions-2027-ad685",
+      storageBucket: "predictions-2027-ad685.firebasestorage.app",
+      messagingSenderId: "212485546093",
+      appId: "1:212485546093:web:46ba75a6899810b159df64"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(window.location.search);
+    const jarId = params.get("jar");
+
+    let selectedColor = "#fff3a1";
+    let countdownTimer = null;
+
+    // --- Cartoon 3D Jar + Fireworks Canvas ---
+    const canvas = $("jarCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let spinAngle = 0;
+    let spinVelocity = 0.006;
+    let isDragging = false;
+    let lastPointerX = 0;
+    let paperBits = [];
+    let sparks = [];
+
+    const fireworkColors = ["#ff4d6d", "#ffbe0b", "#3a86ff", "#06d6a0", "#8338ec"];
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function rebuildPaperBits(count, colors = []) {
+      paperBits = [];
+      const total = Math.min(count, 42);
+      for (let i = 0; i < total; i++) {
+        paperBits.push({
+          angle: (i * 2.39996) % (Math.PI * 2),
+          radius: 0.25 + (i % 5) * 0.14,
+          yOffset: (i % 7) * 18 + (Math.random() * 10 - 5),
+          tilt: (Math.random() * 0.6 - 0.3),
+          color: colors[i] || fireworkColors[i % fireworkColors.length]
+        });
+      }
+    }
+
+    function spawnFirework(x, y, count = 20) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
+        const speed = 1.6 + Math.random() * 3.4;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed,
+          life: 1,
+          decay: 0.02 + Math.random() * 0.02,
+          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+          size: 3 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function drawCartoonJar() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Fireworks behind/around jar
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.06;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillStyle = s.color;
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      const cx = w / 2;
+      const jarW = Math.min(164, w * 0.48);
+      const jarH = 166;
+      const jarTop = 94;
+      const jarBottom = jarTop + jarH;
+
+      // Ground shadow
+      ctx.fillStyle = "#e9ecef";
+      ctx.beginPath();
+      ctx.ellipse(cx, jarBottom + 14, jarW * 0.56, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Back wall of jar
+      ctx.fillStyle = "#f4f9ff";
+      ctx.strokeStyle = "#111111";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      // Folded paper notes inside (depth-sorted by spinAngle)
+      const visibleNotes = paperBits
+        .map((p) => {
+          const theta = p.angle + spinAngle;
+          const depth = Math.cos(theta); // -1 back, +1 front
+          const x = cx + Math.sin(theta) * (jarW * 0.34 * p.radius);
+          const y = jarBottom - 26 - p.yOffset;
+          return { ...p, theta, depth, x, y };
+        })
+        .sort((a, b) => a.depth - b.depth);
+
+      for (const n of visibleNotes) {
+        const scale = 0.72 + (n.depth + 1) * 0.18;
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        ctx.rotate(n.tilt + Math.sin(n.theta) * 0.18);
+        ctx.scale(scale, scale);
+
+        // Folded paper sheet
+        ctx.fillStyle = n.color;
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-15, -10, 30, 20, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Fold crease line
+        ctx.beginPath();
+        ctx.moveTo(-10, -2);
+        ctx.lineTo(10, 3);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Glass sheen & 3D curve overlay
+      const grad = ctx.createLinearGradient(cx - jarW / 2, 0, cx + jarW / 2, 0);
+      grad.addColorStop(0, "rgba(255,255,255,0.45)");
+      grad.addColorStop(0.25, "rgba(255,255,255,0.05)");
+      grad.addColorStop(0.75, "rgba(180,215,245,0.14)");
+      grad.addColorStop(1, "rgba(120,170,210,0.28)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
+      ctx.fill();
+
+      // Re-stroke outer glass contour
+      ctx.strokeStyle = "#111111";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
+      ctx.stroke();
+
+      // Highlight stripe
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.beginPath();
+      ctx.roundRect(cx - jarW / 2 + 12, jarTop + 18, 12, jarH - 58, 8);
+      ctx.fill();
+
+      // Jar neck
+      const neckW = jarW * 0.72;
+      ctx.fillStyle = "#e8f3fc";
+      ctx.beginPath();
+      ctx.roundRect(cx - neckW / 2, jarTop - 16, neckW, 20, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cartoon lid (spins slightly with jar)
+      const lidW = jarW * 0.8;
+      ctx.fillStyle = "#ffe066";
+      ctx.beginPath();
+      ctx.roundRect(cx - lidW / 2, jarTop - 42, lidW, 28, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Lid ridges
+      for (let i = -2; i <= 2; i++) {
+        const rx = cx + i * 18 + Math.sin(spinAngle) * 4;
+        if (Math.abs(rx - cx) < lidW / 2 - 8) {
+          ctx.beginPath();
+          ctx.moveTo(rx, jarTop - 38);
+          ctx.lineTo(rx, jarTop - 18);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function loopCanvas() {
+      if (!isDragging) {
+        spinAngle += spinVelocity;
+        spinVelocity = spinVelocity * 0.985 + 0.006 * 0.015;
+      }
+      drawCartoonJar();
+      requestAnimationFrame(loopCanvas);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      lastPointerX = e.clientX;
+      const rect = canvas.getBoundingClientRect();
+      spawnFirework(e.clientX - rect.left, e.clientY - rect.top, 14);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
+      spinAngle += dx * 0.02;
+      spinVelocity = dx * 0.02;
+    });
+
+    window.addEventListener("pointerup", () => {
+      isDragging = false;
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    rebuildPaperBits(3);
+    loopCanvas();
+
+    // --- App Logic ---
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function slugify(str) {
+      return (str || "jar")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 18) || "jar";
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast("Link copied");
+    }
+
+    $("unlockPreset").addEventListener("change", () => {
+      $("customDateWrap").classList.toggle("hidden", $("unlockPreset").value !== "custom");
+    });
+
+    $("createBtn").addEventListener("click", async () => {
+      const name = $("ownerName").value.trim();
+      if (!name) return showToast("Enter your name");
+
+      const preset = $("unlockPreset").value;
+      const unlockDateStr = preset === "custom" ? $("customDate").value : preset;
+      if (!unlockDateStr) return showToast("Pick a date");
+
+      const btn = $("createBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating…";
+
+      const id = `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`;
+      try {
+        await setDoc(doc(db, "jars", id), {
+          ownerName: name,
+          unlockDate: unlockDateStr,
+          createdAt: serverTimestamp()
+        });
+        window.location.href = `${window.location.pathname}?jar=${encodeURIComponent(id)}`;
+      } catch (err) {
+        console.error(err);
+        showToast("Could not create jar");
+        btn.disabled = false;
+        btn.textContent = "Create My Jar";
+      }
+    });
+
+    $("swatchRow").addEventListener("click", (e) => {
+      const sw = e.target.closest(".swatch");
+      if (!sw) return;
+      document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+      sw.classList.add("active");
+      selectedColor = sw.dataset.color;
+    });
+
+    function startCountdown(targetMs) {
+      const tick = () => {
+        const diff = Math.max(0, targetMs - Date.now());
+        $("cdDays").textContent = Math.floor(diff / 86400000);
+        $("cdHours").textContent = Math.floor((diff % 86400000) / 3600000);
+        $("cdMins").textContent = Math.floor((diff % 3600000) / 60000);
+        $("cdSecs").textContent = Math.floor((diff % 60000) / 1000);
+      };
+      tick();
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    async function loadJar(id) {
+      $("createView").classList.add("hidden");
+      $("jarView").classList.remove("hidden");
+      resizeCanvas();
+
+      const jarSnap = await getDoc(doc(db, "jars", id));
+      if (!jarSnap.exists()) {
+        $("jarTitle").textContent = "Jar not found";
+        $("jarSub").textContent = "Make your own 2027 jar below.";
+        $("jarActions").classList.add("hidden");
+        return;
+      }
+
+      const jar = jarSnap.data();
+      const unlockTarget = new Date(`${jar.unlockDate}T00:00:00`).getTime();
+      const isUnlocked = Date.now() >= unlockTarget;
+
+      $("jarTitle").textContent = `${jar.ownerName}'s Jar`;
+      $("jarSub").textContent = isUnlocked
+        ? `Unlocked ${jar.unlockDate}`
+        : `Sealed until ${jar.unlockDate}`;
+
+      startCountdown(unlockTarget);
+
+      const notesSnap = await getDocs(
+        query(collection(db, "jars", id, "notes"), orderBy("createdAt", "asc"))
+      );
+      const notes = notesSnap.docs.map((d) => d.data());
+      rebuildPaperBits(notes.length, notes.map((n) => n.color));
+      $("noteCount").textContent = `${notes.length} ${notes.length === 1 ? "paper note" : "paper notes"} inside`;
+
+      if (isUnlocked && notes.length > 0) {
+        $("revealedCard").classList.remove("hidden");
+        $("notesList").innerHTML = notes
+          .map(
+            (n) => `
+          <div class="paper-note" style="background:${n.color || "#fff3a1"}">
+            <div>${escapeHtml(n.text || "")}</div>
+            <div class="paper-from">— ${escapeHtml(n.from || "Anonymous")}</div>
+          </div>`
+          )
+          .join("");
+      }
+
+      $("copyLinkBtn").onclick = () => copyText(window.location.href);
+      $("openNoteBtn").onclick = () => {
+        $("noteFormCard").classList.remove("hidden");
+        $("successCard").classList.add("hidden");
+        $("noteFormCard").scrollIntoView({ behavior: "smooth" });
+      };
+      $("cancelNoteBtn").onclick = () => $("noteFormCard").classList.add("hidden");
+      $("dropAnotherBtn").onclick = () => {
+        $("successCard").classList.add("hidden");
+        $("noteFormCard").classList.remove("hidden");
+      };
+      const goCreate = () => (window.location.href = window.location.pathname);
+      $("makeOwnBtn").onclick = goCreate;
+      $("footerMakeOwnBtn").onclick = goCreate;
+
+      $("submitNoteBtn").onclick = async () => {
+        const text = $("noteText").value.trim();
+        const from = $("noteFrom").value.trim() || "Anonymous";
+        if (!text) return showToast("Write a prediction first");
+
+        const btn = $("submitNoteBtn");
+        btn.disabled = true;
+        btn.textContent = "Sealing…";
+
+        try {
+          await addDoc(collection(db, "jars", id, "notes"), {
+            text,
+            from,
+            color: selectedColor,
+            createdAt: serverTimestamp()
+          });
+          notes.push({ text, from, color: selectedColor });
+          rebuildPaperBits(notes.length, notes.map((n) => n.color));
+          $("noteCount").textContent = `${notes.length} ${notes.length === 1 ? "paper note" : "paper notes"} inside`;
+          $("noteText").value = "";
+          $("noteFrom").value = "";
+          $("noteFormCard").classList.add("hidden");
+          $("successCard").classList.remove("hidden");
+
+          // Fireworks burst on seal + spin boost
+          const rect = canvas.getBoundingClientRect();
+          spawnFirework(rect.width * 0.28, rect.height * 0.28, 22);
+          spawnFirework(rect.width * 0.72, rect.height * 0.24, 22);
+          spinVelocity = 0.14;
+        } catch (err) {
+          console.error(err);
+          showToast("Could not save note");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Fold & Seal Note";
+        }
+      };
+    }
+
+    if (jarId) {
+      loadJar(jarId);
+    }
+  </script>
+</body>
+</html>
