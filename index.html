@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Predictions Jar</title>
-  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="26" y="8" width="48" height="17" rx="6" fill="%23ffe066" stroke="%23111" stroke-width="5"/><line x1="38" y1="12" x2="38" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="12" x2="50" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="62" y1="12" x2="62" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><rect x="29" y="24" width="42" height="10" rx="3" fill="%23e8f3fc" stroke="%23111" stroke-width="5"/><rect x="17" y="32" width="66" height="59" rx="19" fill="%23f0f7ff" stroke="%23111" stroke-width="5"/><rect x="26" y="43" width="7" height="34" rx="3.5" fill="%23ffffff"/></svg>' />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -367,7 +366,7 @@
         <input id="newUnlockDate" type="date" value="2027-01-01" />
 
         <div class="info-box">
-          Your access code is auto-generated when you create the jar. <strong>Do not forget it</strong>—save it in your Account tab or Notes.
+          Your access code is auto-generated and shown <strong>only once</strong>. Save it immediately!
         </div>
 
         <label>Pick your jar PFP color</label>
@@ -445,6 +444,17 @@
         </div>
       </section>
 
+      <!-- LOCK GATE FOR PROFILE & ACCOUNT -->
+      <section id="tab-lock" class="glass hidden">
+        <h2 id="lockTitle">Enter Access Code</h2>
+        <p class="sub" style="text-align:left; margin-bottom:12px;">
+          Enter your jar’s access code to unlock this tab.
+        </p>
+        <label for="gateCodeInput">Access Code</label>
+        <input id="gateCodeInput" type="password" placeholder="e.g. MAYA-4829" autocapitalize="characters" />
+        <button type="button" id="gateUnlockBtn" class="btn btn-yellow">Unlock</button>
+      </section>
+
       <section id="tab-profile" class="glass hidden">
         <h2>Profile</h2>
         <p class="sub" style="text-align:left; margin-bottom:14px;">Customize your name, bio, and jar PFP color.</p>
@@ -469,16 +479,16 @@
         <h2>Account</h2>
         <p class="sub" style="text-align:left; margin-bottom:12px;">Your jar details and access info.</p>
 
-        <div class="info-box">
-          <strong>Do not forget your access code.</strong> Save it somewhere safe so you can always sign back in.
+        <div class="info-box" id="oneTimeNotice">
+          <strong>Save your access code now.</strong> It is shown only once and cannot be viewed again after you leave this screen.
         </div>
 
         <div class="stat-row"><span>Jar ID</span><strong id="acctJarId">—</strong></div>
-        <div class="stat-row"><span>Access Code</span><strong id="acctCode">—</strong></div>
+        <div class="stat-row"><span>Access Code</span><strong id="acctCode">Hidden (shown once)</strong></div>
         <div class="stat-row"><span>Unlock Date</span><strong id="acctUnlock">—</strong></div>
 
         <div class="btn-row" style="margin-top:12px;">
-          <button type="button" id="acctCopyCodeBtn" class="btn btn-yellow">Copy Code</button>
+          <button type="button" id="acctCopyCodeBtn" class="btn btn-yellow hidden">Copy Code</button>
           <button type="button" id="signOutBtn" class="btn btn-light">Sign Out</button>
         </div>
       </section>
@@ -518,7 +528,9 @@
 
     let currentJarId = new URLSearchParams(window.location.search).get("jar") || "";
     let currentJar = null;
-    let ownerUnlocked = false;
+    let oneTimeCode = null;     // only held in memory right after jar creation/login
+    let protectedUnlocked = false;
+    let pendingTab = null;
     let selectedNoteColor = "#fff099";
     let selectedCreatePfp = PFP_COLORS[0];
     let selectedProfilePfp = PFP_COLORS[0];
@@ -609,17 +621,63 @@
       $("signInForm").classList.add("hidden");
     };
 
+    function refreshAccountCodeUI() {
+      if (oneTimeCode) {
+        $("acctCode").textContent = oneTimeCode;
+        $("acctCopyCodeBtn").classList.remove("hidden");
+        $("oneTimeNotice").classList.remove("hidden");
+      } else {
+        $("acctCode").textContent = "Hidden (shown once)";
+        $("acctCopyCodeBtn").classList.add("hidden");
+        $("oneTimeNotice").classList.add("hidden");
+      }
+    }
+
     function setActiveTab(target) {
       document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-      ["jar", "profile", "account"].forEach((name) => {
-        $("tab-" + name).classList.toggle("hidden", name !== target);
-      });
-      if (target === "jar") requestAnimationFrame(resizeCanvas);
+      ["jar", "lock", "profile", "account"].forEach((name) => $("tab-" + name).classList.add("hidden"));
+
+      if (target === "jar") {
+        // Leaving Profile/Account clears the one-time code and re-locks protected tabs
+        oneTimeCode = null;
+        protectedUnlocked = false;
+        pendingTab = null;
+        $("tab-jar").classList.remove("hidden");
+        requestAnimationFrame(resizeCanvas);
+        return;
+      }
+
+      if (!protectedUnlocked) {
+        pendingTab = target;
+        $("lockTitle").textContent = target === "profile" ? "Unlock Profile" : "Unlock Account";
+        $("gateCodeInput").value = "";
+        $("tab-lock").classList.remove("hidden");
+        return;
+      }
+
+      if (target === "account") refreshAccountCodeUI();
+      $("tab-" + target).classList.remove("hidden");
     }
 
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
     });
+
+    $("gateUnlockBtn").onclick = async () => {
+      if (!currentJar) return;
+      const code = $("gateCodeInput").value.trim();
+      if (!code) return toast("Enter access code");
+      const entered = await hashCode(code);
+      if (currentJar.codeHash && entered !== currentJar.codeHash) {
+        return toast("Wrong access code");
+      }
+      protectedUnlocked = true;
+      $("gateCodeInput").value = "";
+      const target = pendingTab || "profile";
+      pendingTab = null;
+      setActiveTab(target);
+      toast("Unlocked");
+    };
 
     $("noteSwatches").addEventListener("click", (e) => {
       const sw = e.target.closest(".swatch");
@@ -779,11 +837,11 @@
       countdownTimer = setInterval(tick, 1000);
     }
 
-    function showApp() {
+    function showApp(initialTab = "jar") {
       $("authView").classList.add("hidden");
       $("appView").classList.remove("hidden");
       $("bottomNav").classList.remove("hidden");
-      setActiveTab("jar");
+      setActiveTab(initialTab);
     }
 
     function showAuth() {
@@ -792,7 +850,7 @@
       $("authView").classList.remove("hidden");
     }
 
-    async function loadJar(id) {
+    async function loadJar(id, initialTab = "jar") {
       const snap = await getDoc(doc(db, "jars", id));
       if (!snap.exists()) { toast("Jar not found"); showAuth(); return false; }
 
@@ -813,8 +871,7 @@
 
       $("acctJarId").textContent = id;
       $("acctUnlock").textContent = currentJar.unlockDate;
-      const savedCode = localStorage.getItem(`jar_code_${id}`);
-      $("acctCode").textContent = savedCode || "Protected (hashed)";
+      refreshAccountCodeUI();
 
       const notesSnap = await getDocs(query(collection(db, "jars", id, "notes"), orderBy("createdAt", "asc")));
       const notes = notesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -840,11 +897,11 @@
         $("unlockedBox").classList.add("hidden");
       }
 
-      showApp();
+      showApp(initialTab);
       return true;
     }
 
-    // Create Jar with auto-generated access code
+    // Create Jar: shows generated access code ONLY ONCE
     $("createSubmitBtn").onclick = async () => {
       const name = $("newName").value.trim();
       const bio = $("newBio").value.trim();
@@ -861,12 +918,11 @@
         await setDoc(doc(db, "jars", id), {
           ownerName: name, bio, unlockDate, pfpColor: selectedCreatePfp, codeHash, createdAt: serverTimestamp()
         });
-        localStorage.setItem(`jar_code_${id}`, code);
-        ownerUnlocked = true;
+        oneTimeCode = code;
+        protectedUnlocked = true;
         window.history.replaceState({}, "", `${window.location.pathname}?jar=${encodeURIComponent(id)}`);
-        await loadJar(id);
-        setActiveTab("account");
-        toast(`Code: ${code}`);
+        await loadJar(id, "account");
+        toast("Save your code now");
       } catch (err) {
         console.error(err);
         toast("Could not create jar");
@@ -875,7 +931,7 @@
       }
     };
 
-    // Sign In
+    // Sign In: does not save code anywhere; Profile/Account lock again on visit
     $("signInSubmitBtn").onclick = async () => {
       const id = $("loginJarId").value.trim();
       const code = $("loginCode").value.trim();
@@ -889,10 +945,10 @@
         const data = snap.data();
         const entered = await hashCode(code);
         if (data.codeHash && entered !== data.codeHash) return toast("Wrong access code");
-        localStorage.setItem(`jar_code_${id}`, code.toUpperCase());
-        ownerUnlocked = true;
+        oneTimeCode = null;
+        protectedUnlocked = false;
         window.history.replaceState({}, "", `${window.location.pathname}?jar=${encodeURIComponent(id)}`);
-        await loadJar(id);
+        await loadJar(id, "jar");
         toast("Signed in");
       } catch {
         toast("Sign in failed");
@@ -902,13 +958,13 @@
     };
 
     $("saveProfileBtn").onclick = async () => {
-      if (!currentJarId) return;
+      if (!currentJarId || !protectedUnlocked) return toast("Unlock profile first");
       const ownerName = $("profName").value.trim();
       const bio = $("profBio").value.trim();
       if (!ownerName) return toast("Name cannot be empty");
       try {
         await updateDoc(doc(db, "jars", currentJarId), { ownerName, bio, pfpColor: selectedProfilePfp });
-        await loadJar(currentJarId);
+        await loadJar(currentJarId, "profile");
         toast("Profile saved");
       } catch { toast("Could not save profile"); }
     };
@@ -924,7 +980,7 @@
           text, from, gifUrl, color: selectedNoteColor, reactions: {}, createdAt: serverTimestamp()
         });
         $("noteText").value = ""; $("noteGif").value = "";
-        await loadJar(currentJarId);
+        await loadJar(currentJarId, "jar");
         const r = canvas.getBoundingClientRect();
         burst(r.width * 0.5, r.height * 0.35, 22);
         vel = 0.14;
@@ -939,7 +995,7 @@
         await updateDoc(doc(db, "jars", currentJarId, "notes", btn.dataset.noteId), {
           [`reactions.${btn.dataset.emoji}`]: increment(1)
         });
-        await loadJar(currentJarId);
+        await loadJar(currentJarId, "jar");
       } catch { toast("Could not react"); }
     });
 
@@ -950,14 +1006,15 @@
     };
 
     $("acctCopyCodeBtn").onclick = async () => {
-      const code = localStorage.getItem(`jar_code_${currentJarId}`) || "";
-      if (!code) return toast("No code saved on device");
-      try { await navigator.clipboard.writeText(code); } catch {}
+      if (!oneTimeCode) return toast("Code already hidden");
+      try { await navigator.clipboard.writeText(oneTimeCode); } catch {}
       toast("Code copied");
     };
 
     $("signOutBtn").onclick = () => {
-      ownerUnlocked = false;
+      oneTimeCode = null;
+      protectedUnlocked = false;
+      pendingTab = null;
       currentJarId = "";
       if (countdownTimer) clearInterval(countdownTimer);
       window.history.replaceState({}, "", window.location.pathname);
@@ -993,7 +1050,7 @@
     };
 
     if (currentJarId) {
-      loadJar(currentJarId);
+      loadJar(currentJarId, "jar");
     }
   </script>
 </body>
