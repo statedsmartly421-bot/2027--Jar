@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>2027 Predictions Jar</title>
+  <title>Predictions Jar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -12,134 +15,80 @@
       padding: 0;
       min-height: 100dvh;
       background: #ffffff;
-      color: #111111;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #141414;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
 
     .page {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: 14px 16px 40px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .top-tag {
-      align-self: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 2px solid #111111;
-      border-radius: 999px;
-      padding: 4px 12px;
-      background: #fff8d6;
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f6f6f4;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1.5px solid #141414;
     }
 
-    h1 {
-      margin: 0;
-      text-align: center;
-      font-size: 26px;
-      line-height: 1.15;
-      font-weight: 900;
-    }
-
-    .sub {
-      margin: 0;
-      text-align: center;
-      font-size: 14px;
-      color: #444444;
-      line-height: 1.4;
-    }
-
-    .box {
-      border: 2.5px solid #111111;
-      border-radius: 20px;
-      padding: 16px;
-      background: #ffffff;
-      box-shadow: 4px 4px 0 #111111;
-    }
-
-    label {
-      display: block;
+    .tab {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    select,
-    textarea {
-      width: 100%;
-      font-size: 16px;
-      font-family: inherit;
-      color: #111111;
-      background: #ffffff;
-      border: 2px solid #111111;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .btn {
-      width: 100%;
-      border: 2.5px solid #111111;
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 15px;
-      font-weight: 800;
+      color: #444;
       cursor: pointer;
-      box-shadow: 3px 3px 0 #111111;
-      transition: transform 0.08s ease;
     }
 
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #111111;
+    .tab.active {
+      background: #ffd84d;
+      color: #141414;
+      box-shadow: 0 1px 0 #141414;
     }
 
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-yellow { background: #ffe066; color: #111111; }
-    .btn-white  { background: #ffffff; color: #111111; }
-
-    .stack { display: flex; flex-direction: column; gap: 10px; }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+    h1, h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.02em;
     }
 
-    .cd-cell {
-      border: 2px solid #111111;
-      border-radius: 12px;
-      padding: 8px 4px;
+    h1 { font-size: 26px; text-align: center; }
+    h2 { font-size: 19px; }
+
+    .sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #525252;
+      line-height: 1.4;
       text-align: center;
-      background: #fafafa;
     }
 
-    .cd-num { font-size: 18px; font-weight: 900; }
-    .cd-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #555; }
+    .card {
+      background: #ffffff;
+      border: 1.5px solid #141414;
+      border-radius: 18px;
+      padding: 14px;
+    }
 
     .stage-wrap {
       position: relative;
       width: 100%;
-      height: 310px;
-      border: 2.5px solid #111111;
-      border-radius: 18px;
-      background: #ffffff;
+      height: 295px;
+      border-radius: 16px;
+      border: 1.5px solid #141414;
+      background: radial-gradient(circle at 50% 25%, #fffdf2 0%, #ffffff 72%);
       overflow: hidden;
       touch-action: none;
     }
@@ -153,69 +102,105 @@
 
     canvas#jarCanvas:active { cursor: grabbing; }
 
-    .hint {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      font-size: 11px;
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
       font-weight: 700;
-      color: #333;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid #111111;
-      border-radius: 999px;
-      padding: 3px 10px;
-      pointer-events: none;
-      white-space: nowrap;
     }
 
-    .count-line {
-      text-align: center;
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: #141414;
+      background: #ffffff;
+      border: 1.5px solid #141414;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      outline: none;
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .btn {
+      width: 100%;
+      border: 1.5px solid #141414;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 800;
-      margin: 10px 0 12px;
-    }
-
-    .swatches {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 2.5px solid #111111;
       cursor: pointer;
     }
 
-    .swatch.active {
-      outline: 3px solid #111111;
-      outline-offset: 2px;
-    }
+    .btn-yellow { background: #ffd84d; color: #141414; }
+    .btn-light  { background: #ffffff; color: #141414; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .notes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
+    .swatches { display: flex; gap: 8px; margin-bottom: 11px; }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid #141414;
+      cursor: pointer;
     }
+    .swatch.active { outline: 2.5px solid #141414; outline-offset: 2px; }
 
-    .paper-note {
-      border: 2px solid #111111;
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 3px 3px 0 #111111;
-      color: #111111;
-      font-size: 14px;
-      line-height: 1.38;
-    }
-
-    .paper-from {
-      margin-top: 6px;
+    .tip {
       font-size: 12px;
-      font-weight: 800;
+      color: #525252;
+      background: #fafaf7;
+      border: 1px dashed #999;
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.4;
+    }
+
+    .notes-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .note-item {
+      border: 1.5px solid #141414;
+      border-radius: 14px;
+      padding: 12px;
+      color: #141414;
+    }
+    .note-item img {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #141414;
+      margin-top: 8px;
+    }
+    .note-meta { font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .reactions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .react-btn {
+      border: 1.5px solid #141414;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .toast {
@@ -223,7 +208,7 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #111111;
+      background: #141414;
       color: #ffffff;
       font-size: 13px;
       font-weight: 700;
@@ -232,108 +217,100 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 50;
+      z-index: 60;
     }
-
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="top-tag">2027 Predictions Jar</div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab active" data-tab="jar">Jar</button>
+      <button type="button" class="tab" data-tab="write">Write</button>
+      <button type="button" class="tab" data-tab="access">Access</button>
+    </nav>
 
-    <!-- CREATE VIEW -->
-    <section id="createView" class="stack">
-      <h1>Make Your 2027 Jar</h1>
-      <p class="sub">Share the link on your IG Story. Friends spin the jar and drop sealed paper notes.</p>
+    <!-- TAB 1: JAR -->
+    <section id="panel-jar" class="card">
+      <h1 id="jarHeading">Predictions Jar</h1>
+      <p id="jarMeta" class="sub">Drag to spin. Tap for fireworks.</p>
 
-      <div class="box">
-        <label for="ownerName">Your Name</label>
-        <input id="ownerName" type="text" maxlength="28" placeholder="e.g. Joseph" />
+      <div class="stage-wrap" style="margin-top: 12px;">
+        <canvas id="jarCanvas"></canvas>
+      </div>
 
-        <label for="unlockPreset">Unlock Date</label>
-        <select id="unlockPreset">
-          <option value="2027-01-01">Jan 1, 2027 (New Year's Day)</option>
-          <option value="2027-12-31">Dec 31, 2027</option>
-          <option value="custom">Custom date…</option>
-        </select>
+      <div class="stage-bar">
+        <span id="noteCounter">0 notes sealed</span>
+        <span id="unlockLabel">Unlocks Jan 1, 2027</span>
+      </div>
 
-        <div id="customDateWrap" class="hidden">
-          <label for="customDate">Pick Date</label>
-          <input id="customDate" type="date" />
-        </div>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button type="button" id="copyBtn" class="btn btn-yellow">Copy Link</button>
+        <button type="button" id="shotBtn" class="btn btn-light">Save Story PNG</button>
+      </div>
 
-        <button id="createBtn" class="btn btn-yellow">Create My Jar</button>
+      <div class="tip" style="margin-top: 10px;">
+        Save your link in Notes or DMs so you can reopen it later.
+      </div>
+
+      <div id="unlockedSection" class="hidden" style="margin-top: 12px;">
+        <h2>Unlocked Notes</h2>
+        <div id="notesList" class="notes-list"></div>
       </div>
     </section>
 
-    <!-- JAR VIEW -->
-    <section id="jarView" class="stack hidden">
-      <h1 id="jarTitle">Loading Jar…</h1>
-      <p id="jarSub" class="sub"></p>
+    <!-- TAB 2: WRITE -->
+    <section id="panel-write" class="card hidden">
+      <h2>Drop a Note</h2>
+      <p class="sub" style="text-align:left; margin-bottom:10px;">Sealed until the jar’s unlock date.</p>
 
-      <div class="box">
-        <div class="countdown">
-          <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-lbl">Days</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-lbl">Hrs</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdMins">0</div><div class="cd-lbl">Min</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdSecs">0</div><div class="cd-lbl">Sec</div></div>
-        </div>
+      <label for="noteText">Prediction or note</label>
+      <textarea id="noteText" maxlength="240" placeholder="I bet you finally..."></textarea>
 
-        <div class="stage-wrap">
-          <canvas id="jarCanvas"></canvas>
-          <div class="hint">Drag jar to spin · Tap sky for fireworks</div>
-        </div>
+      <label for="noteFrom">From (optional)</label>
+      <input id="noteFrom" type="text" maxlength="24" placeholder="Anonymous" />
 
-        <div class="count-line" id="noteCount">0 paper notes inside</div>
+      <label for="noteGif">GIF link (optional)</label>
+      <input id="noteGif" type="url" placeholder="https://media.giphy.com/..." />
 
-        <div class="stack" id="jarActions">
-          <button id="openNoteBtn" class="btn btn-yellow">Drop a Paper Note</button>
-          <button id="copyLinkBtn" class="btn btn-white">Copy Link for IG Story</button>
-        </div>
+      <label>Paper shade</label>
+      <div class="swatches" id="swatches">
+        <button type="button" class="swatch active" data-color="#fff099" style="background:#fff099"></button>
+        <button type="button" class="swatch" data-color="#ffd6e7" style="background:#ffd6e7"></button>
+        <button type="button" class="swatch" data-color="#d4ecff" style="background:#d4ecff"></button>
+        <button type="button" class="swatch" data-color="#d8f5d0" style="background:#d8f5d0"></button>
+        <button type="button" class="swatch" data-color="#e7dcff" style="background:#e7dcff"></button>
       </div>
 
-      <!-- NOTE FORM -->
-      <div id="noteFormCard" class="box hidden">
-        <label for="noteText">Write a 2027 prediction</label>
-        <textarea id="noteText" maxlength="240" placeholder="I predict you're gonna..."></textarea>
+      <button type="button" id="sendNoteBtn" class="btn btn-yellow">Seal Note</button>
+    </section>
 
-        <label for="noteFrom">From (optional)</label>
-        <input id="noteFrom" type="text" maxlength="24" placeholder="Anonymous" />
+    <!-- TAB 3: ACCESS -->
+    <section id="panel-access" class="card hidden">
+      <h2>Create or Reopen</h2>
+      <p class="sub" style="text-align:left; margin-bottom:10px;">Use a unique code to reopen your jar’s owner view later.</p>
 
-        <label>Paper Color</label>
-        <div class="swatches" id="swatchRow">
-          <button type="button" class="swatch active" data-color="#fff3a1" style="background:#fff3a1"></button>
-          <button type="button" class="swatch" data-color="#ffd6e7" style="background:#ffd6e7"></button>
-          <button type="button" class="swatch" data-color="#d0ebff" style="background:#d0ebff"></button>
-          <button type="button" class="swatch" data-color="#d3f9d8" style="background:#d3f9d8"></button>
-          <button type="button" class="swatch" data-color="#e5dbff" style="background:#e5dbff"></button>
-        </div>
+      <label for="ownerName">Name</label>
+      <input id="ownerName" type="text" maxlength="28" placeholder="Maya" />
 
-        <div class="stack">
-          <button id="submitNoteBtn" class="btn btn-yellow">Fold & Seal Note</button>
-          <button id="cancelNoteBtn" class="btn btn-white">Cancel</button>
-        </div>
-      </div>
+      <label for="unlockDate">Unlock Date</label>
+      <input id="unlockDate" type="date" value="2027-01-01" />
 
-      <!-- AFTER SUBMIT -->
-      <div id="successCard" class="box hidden">
-        <h2 style="margin:0 0 6px; text-align:center; font-size:20px;">Note Sealed Inside</h2>
-        <p class="sub" style="margin-bottom:12px;">It’s folded up in the jar until unlock day.</p>
-        <div class="stack">
-          <button id="makeOwnBtn" class="btn btn-yellow">Make Your Own 2027 Jar</button>
-          <button id="dropAnotherBtn" class="btn btn-white">Drop Another Note</button>
-        </div>
-      </div>
+      <label for="jarCode">Unique code / PIN (optional)</label>
+      <input id="jarCode" type="password" maxlength="32" placeholder="e.g. maya-27" />
 
-      <!-- UNLOCKED NOTES -->
-      <div id="revealedCard" class="box hidden">
-        <h2 style="margin:0; text-align:center; font-size:20px;">Jar Unlocked</h2>
-        <div class="notes-list" id="notesList"></div>
-      </div>
+      <button type="button" id="createJarBtn" class="btn btn-yellow" style="margin-bottom:14px;">Create Jar</button>
 
-      <button id="footerMakeOwnBtn" class="btn btn-white">Make Your Own 2027 Jar</button>
+      <hr style="border:none; border-top:1px solid #ddd; margin: 12px 0;" />
+
+      <label for="reopenId">Existing Jar ID</label>
+      <input id="reopenId" type="text" placeholder="maya-a1b2" />
+
+      <label for="reopenCode">Code (if set)</label>
+      <input id="reopenCode" type="password" placeholder="Enter your code" />
+
+      <button type="button" id="reopenBtn" class="btn btn-light">Open Jar</button>
     </section>
   </main>
 
@@ -342,16 +319,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      collection,
-      addDoc,
-      getDocs,
-      query,
-      orderBy,
-      serverTimestamp
+      getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, addDoc, getDocs, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -369,303 +337,58 @@
 
     const $ = (id) => document.getElementById(id);
     const params = new URLSearchParams(window.location.search);
-    const jarId = params.get("jar");
+    let currentJarId = params.get("jar") || "";
+    let currentJarData = null;
+    let currentNotes = [];
+    let selectedColor = "#fff099";
+    let ownerUnlocked = false;
+    const EMOJIS = ["🔮", "😭", "💀", "🔥"];
 
-    let selectedColor = "#fff3a1";
-    let countdownTimer = null;
+    const toast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    };
 
-    // --- Cartoon 3D Jar + Fireworks Canvas ---
-    const canvas = $("jarCanvas");
-    const ctx = canvas.getContext("2d");
+    const hashCode = async (str) => {
+      if (!str) return "";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    };
 
-    let spinAngle = 0;
-    let spinVelocity = 0.006;
-    let isDragging = false;
-    let lastPointerX = 0;
-    let paperBits = [];
-    let sparks = [];
-
-    const fireworkColors = ["#ff4d6d", "#ffbe0b", "#3a86ff", "#06d6a0", "#8338ec"];
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function rebuildPaperBits(count, colors = []) {
-      paperBits = [];
-      const total = Math.min(count, 42);
-      for (let i = 0; i < total; i++) {
-        paperBits.push({
-          angle: (i * 2.39996) % (Math.PI * 2),
-          radius: 0.25 + (i % 5) * 0.14,
-          yOffset: (i % 7) * 18 + (Math.random() * 10 - 5),
-          tilt: (Math.random() * 0.6 - 0.3),
-          color: colors[i] || fireworkColors[i % fireworkColors.length]
-        });
-      }
-    }
-
-    function spawnFirework(x, y, count = 20) {
-      for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
-        const speed = 1.6 + Math.random() * 3.4;
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(a) * speed,
-          vy: Math.sin(a) * speed,
-          life: 1,
-          decay: 0.02 + Math.random() * 0.02,
-          color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
-          size: 3 + Math.random() * 2.5
-        });
-      }
-    }
-
-    function drawCartoonJar() {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      // Fireworks behind/around jar
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.06;
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        ctx.globalAlpha = Math.max(0, s.life);
-        ctx.fillStyle = s.color;
-        ctx.strokeStyle = "#111111";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      const cx = w / 2;
-      const jarW = Math.min(164, w * 0.48);
-      const jarH = 166;
-      const jarTop = 94;
-      const jarBottom = jarTop + jarH;
-
-      // Ground shadow
-      ctx.fillStyle = "#e9ecef";
-      ctx.beginPath();
-      ctx.ellipse(cx, jarBottom + 14, jarW * 0.56, 11, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Back wall of jar
-      ctx.fillStyle = "#f4f9ff";
-      ctx.strokeStyle = "#111111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
-      ctx.fill();
-      ctx.stroke();
-
-      // Folded paper notes inside (depth-sorted by spinAngle)
-      const visibleNotes = paperBits
-        .map((p) => {
-          const theta = p.angle + spinAngle;
-          const depth = Math.cos(theta); // -1 back, +1 front
-          const x = cx + Math.sin(theta) * (jarW * 0.34 * p.radius);
-          const y = jarBottom - 26 - p.yOffset;
-          return { ...p, theta, depth, x, y };
-        })
-        .sort((a, b) => a.depth - b.depth);
-
-      for (const n of visibleNotes) {
-        const scale = 0.72 + (n.depth + 1) * 0.18;
-        ctx.save();
-        ctx.translate(n.x, n.y);
-        ctx.rotate(n.tilt + Math.sin(n.theta) * 0.18);
-        ctx.scale(scale, scale);
-
-        // Folded paper sheet
-        ctx.fillStyle = n.color;
-        ctx.strokeStyle = "#111111";
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.roundRect(-15, -10, 30, 20, 3);
-        ctx.fill();
-        ctx.stroke();
-
-        // Fold crease line
-        ctx.beginPath();
-        ctx.moveTo(-10, -2);
-        ctx.lineTo(10, 3);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Glass sheen & 3D curve overlay
-      const grad = ctx.createLinearGradient(cx - jarW / 2, 0, cx + jarW / 2, 0);
-      grad.addColorStop(0, "rgba(255,255,255,0.45)");
-      grad.addColorStop(0.25, "rgba(255,255,255,0.05)");
-      grad.addColorStop(0.75, "rgba(180,215,245,0.14)");
-      grad.addColorStop(1, "rgba(120,170,210,0.28)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
-      ctx.fill();
-
-      // Re-stroke outer glass contour
-      ctx.strokeStyle = "#111111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(cx - jarW / 2, jarTop, jarW, jarH, 28);
-      ctx.stroke();
-
-      // Highlight stripe
-      ctx.fillStyle = "rgba(255,255,255,0.75)";
-      ctx.beginPath();
-      ctx.roundRect(cx - jarW / 2 + 12, jarTop + 18, 12, jarH - 58, 8);
-      ctx.fill();
-
-      // Jar neck
-      const neckW = jarW * 0.72;
-      ctx.fillStyle = "#e8f3fc";
-      ctx.beginPath();
-      ctx.roundRect(cx - neckW / 2, jarTop - 16, neckW, 20, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      // Cartoon lid (spins slightly with jar)
-      const lidW = jarW * 0.8;
-      ctx.fillStyle = "#ffe066";
-      ctx.beginPath();
-      ctx.roundRect(cx - lidW / 2, jarTop - 42, lidW, 28, 8);
-      ctx.fill();
-      ctx.stroke();
-
-      // Lid ridges
-      for (let i = -2; i <= 2; i++) {
-        const rx = cx + i * 18 + Math.sin(spinAngle) * 4;
-        if (Math.abs(rx - cx) < lidW / 2 - 8) {
-          ctx.beginPath();
-          ctx.moveTo(rx, jarTop - 38);
-          ctx.lineTo(rx, jarTop - 18);
-          ctx.stroke();
-        }
-      }
-    }
-
-    function loopCanvas() {
-      if (!isDragging) {
-        spinAngle += spinVelocity;
-        spinVelocity = spinVelocity * 0.985 + 0.006 * 0.015;
-      }
-      drawCartoonJar();
-      requestAnimationFrame(loopCanvas);
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      lastPointerX = e.clientX;
-      const rect = canvas.getBoundingClientRect();
-      spawnFirework(e.clientX - rect.left, e.clientY - rect.top, 14);
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - lastPointerX;
-      lastPointerX = e.clientX;
-      spinAngle += dx * 0.02;
-      spinVelocity = dx * 0.02;
-    });
-
-    window.addEventListener("pointerup", () => {
-      isDragging = false;
-    });
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-    rebuildPaperBits(3);
-    loopCanvas();
-
-    // --- App Logic ---
-    function showToast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
-    }
-
-    function slugify(str) {
-      return (str || "jar")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "")
-        .slice(0, 18) || "jar";
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    async function copyText(text) {
+    const safeGifUrl = (raw) => {
+      const val = (raw || "").trim();
+      if (!val) return "";
       try {
-        await navigator.clipboard.writeText(text);
+        const u = new URL(val);
+        if (u.protocol !== "https:") return "";
+        return u.toString();
       } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
+        return "";
       }
-      showToast("Link copied");
-    }
+    };
 
-    $("unlockPreset").addEventListener("change", () => {
-      $("customDateWrap").classList.toggle("hidden", $("unlockPreset").value !== "custom");
-    });
+    const escapeHtml = (s) => {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    };
 
-    $("createBtn").addEventListener("click", async () => {
-      const name = $("ownerName").value.trim();
-      if (!name) return showToast("Enter your name");
-
-      const preset = $("unlockPreset").value;
-      const unlockDateStr = preset === "custom" ? $("customDate").value : preset;
-      if (!unlockDateStr) return showToast("Pick a date");
-
-      const btn = $("createBtn");
-      btn.disabled = true;
-      btn.textContent = "Creating…";
-
-      const id = `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`;
-      try {
-        await setDoc(doc(db, "jars", id), {
-          ownerName: name,
-          unlockDate: unlockDateStr,
-          createdAt: serverTimestamp()
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+        ["jar", "write", "access"].forEach((name) => {
+          $("panel-" + name).classList.toggle("hidden", name !== target);
         });
-        window.location.href = `${window.location.pathname}?jar=${encodeURIComponent(id)}`;
-      } catch (err) {
-        console.error(err);
-        showToast("Could not create jar");
-        btn.disabled = false;
-        btn.textContent = "Create My Jar";
-      }
+        if (target === "jar") resizeCanvas();
+      });
     });
 
-    $("swatchRow").addEventListener("click", (e) => {
+    // Swatches
+    $("swatches").addEventListener("click", (e) => {
       const sw = e.target.closest(".swatch");
       if (!sw) return;
       document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
@@ -673,119 +396,343 @@
       selectedColor = sw.dataset.color;
     });
 
-    function startCountdown(targetMs) {
-      const tick = () => {
-        const diff = Math.max(0, targetMs - Date.now());
-        $("cdDays").textContent = Math.floor(diff / 86400000);
-        $("cdHours").textContent = Math.floor((diff % 86400000) / 3600000);
-        $("cdMins").textContent = Math.floor((diff % 3600000) / 60000);
-        $("cdSecs").textContent = Math.floor((diff % 60000) / 1000);
-      };
-      tick();
-      if (countdownTimer) clearInterval(countdownTimer);
-      countdownTimer = setInterval(tick, 1000);
+    // 3D-ish Canvas Jar
+    const canvas = $("jarCanvas");
+    const ctx = canvas.getContext("2d");
+    let spin = 0, vel = 0.006, dragging = false, lastX = 0;
+    let notesInside = [];
+    let sparks = [];
+    const sparkPalette = ["#ff595e", "#ffca3a", "#1982c4", "#8ac926", "#6a4c93"];
+
+    function resizeCanvas() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(r.width * dpr));
+      canvas.height = Math.max(1, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+
+    function syncNotesInside(list) {
+      notesInside = list.slice(0, 44).map((n, i) => ({
+        angle: (i * 2.39996) % (Math.PI * 2),
+        y: (i % 7) * 18 + ((i * 7) % 9) - 4,
+        r: 0.25 + (i % 5) * 0.14,
+        color: n.color || "#fff099",
+        tilt: ((i % 9) - 4) * 0.08
+      }));
+    }
+
+    function burst(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const sp = 1.5 + Math.random() * 3.2;
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          color: sparkPalette[i % sparkPalette.length]
+        });
+      }
+    }
+
+    function drawJar() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.022;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = s.life;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const cx = w / 2;
+      const jw = Math.min(176, w * 0.52);
+      const jh = 166;
+      const top = 88;
+      const bot = top + jh;
+
+      ctx.fillStyle = "#e8e8e3";
+      ctx.beginPath();
+      ctx.ellipse(cx, bot + 14, jw * 0.55, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bodyGrad = ctx.createLinearGradient(cx - jw / 2, 0, cx + jw / 2, 0);
+      bodyGrad.addColorStop(0, "#dbeeff");
+      bodyGrad.addColorStop(0.22, "#f7fbff");
+      bodyGrad.addColorStop(0.78, "#eef6fc");
+      bodyGrad.addColorStop(1, "#bdd9ef");
+
+      ctx.fillStyle = bodyGrad;
+      ctx.strokeStyle = "#141414";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.roundRect(cx - jw / 2, top, jw, jh, 30);
+      ctx.fill();
+      ctx.stroke();
+
+      const sorted = notesInside.map((p) => {
+        const th = p.angle + spin;
+        const depth = Math.cos(th);
+        return {
+          ...p,
+          depth,
+          x: cx + Math.sin(th) * (jw * 0.34 * p.r),
+          yPos: bot - 28 - p.y
+        };
+      }).sort((a, b) => a.depth - b.depth);
+
+      for (const n of sorted) {
+        const sc = 0.75 + (n.depth + 1) * 0.16;
+        ctx.save();
+        ctx.translate(n.x, n.yPos);
+        ctx.rotate(n.tilt + Math.sin(n.angle + spin) * 0.14);
+        ctx.scale(sc, sc);
+        ctx.fillStyle = n.color;
+        ctx.strokeStyle = "#141414";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(-16, -10, 32, 20, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-10, -2);
+        ctx.lineTo(10, 3);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "rgba(255,255,255,0.58)";
+      ctx.beginPath();
+      ctx.roundRect(cx - jw / 2 + 12, top + 16, 13, jh - 56, 8);
+      ctx.fill();
+
+      const nw = jw * 0.74;
+      ctx.fillStyle = "#e6f2fb";
+      ctx.beginPath();
+      ctx.roundRect(cx - nw / 2, top - 16, nw, 20, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      const lw = jw * 0.82;
+      ctx.fillStyle = "#ffd84d";
+      ctx.beginPath();
+      ctx.roundRect(cx - lw / 2, top - 42, lw, 28, 9);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function tickCanvas() {
+      if (!dragging) {
+        spin += vel;
+        vel = vel * 0.985 + 0.006 * 0.015;
+      }
+      drawJar();
+      requestAnimationFrame(tickCanvas);
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      const r = canvas.getBoundingClientRect();
+      burst(e.clientX - r.left, e.clientY - r.top, 12);
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      spin += dx * 0.02;
+      vel = dx * 0.02;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    tickCanvas();
 
     async function loadJar(id) {
-      $("createView").classList.add("hidden");
-      $("jarView").classList.remove("hidden");
-      resizeCanvas();
-
-      const jarSnap = await getDoc(doc(db, "jars", id));
-      if (!jarSnap.exists()) {
-        $("jarTitle").textContent = "Jar not found";
-        $("jarSub").textContent = "Make your own 2027 jar below.";
-        $("jarActions").classList.add("hidden");
+      if (!id) return;
+      const snap = await getDoc(doc(db, "jars", id));
+      if (!snap.exists()) {
+        $("jarHeading").textContent = "Jar not found";
+        $("jarMeta").textContent = "Create one under Access.";
         return;
       }
+      currentJarId = id;
+      currentJarData = snap.data();
+      $("jarHeading").textContent = `${currentJarData.ownerName}'s Jar`;
+      $("unlockLabel").textContent = `Unlocks ${currentJarData.unlockDate}`;
 
-      const jar = jarSnap.data();
-      const unlockTarget = new Date(`${jar.unlockDate}T00:00:00`).getTime();
-      const isUnlocked = Date.now() >= unlockTarget;
+      const notesSnap = await getDocs(query(collection(db, "jars", id, "notes"), orderBy("createdAt", "asc")));
+      currentNotes = notesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      syncNotesInside(currentNotes);
+      $("noteCounter").textContent = `${currentNotes.length} ${currentNotes.length === 1 ? "note" : "notes"} sealed`;
 
-      $("jarTitle").textContent = `${jar.ownerName}'s Jar`;
-      $("jarSub").textContent = isUnlocked
-        ? `Unlocked ${jar.unlockDate}`
-        : `Sealed until ${jar.unlockDate}`;
-
-      startCountdown(unlockTarget);
-
-      const notesSnap = await getDocs(
-        query(collection(db, "jars", id, "notes"), orderBy("createdAt", "asc"))
-      );
-      const notes = notesSnap.docs.map((d) => d.data());
-      rebuildPaperBits(notes.length, notes.map((n) => n.color));
-      $("noteCount").textContent = `${notes.length} ${notes.length === 1 ? "paper note" : "paper notes"} inside`;
-
-      if (isUnlocked && notes.length > 0) {
-        $("revealedCard").classList.remove("hidden");
-        $("notesList").innerHTML = notes
-          .map(
-            (n) => `
-          <div class="paper-note" style="background:${n.color || "#fff3a1"}">
-            <div>${escapeHtml(n.text || "")}</div>
-            <div class="paper-from">— ${escapeHtml(n.from || "Anonymous")}</div>
-          </div>`
-          )
-          .join("");
+      const unlockedByDate = Date.now() >= new Date(`${currentJarData.unlockDate}T00:00:00`).getTime();
+      if ((unlockedByDate || ownerUnlocked) && currentNotes.length > 0) {
+        $("unlockedSection").classList.remove("hidden");
+        $("notesList").innerHTML = currentNotes.map((n) => {
+          const rx = n.reactions || {};
+          const buttons = EMOJIS.map((em) =>
+            `<button type="button" class="react-btn" data-note-id="${escapeHtml(n.id)}" data-emoji="${em}">${em} ${rx[em] || 0}</button>`
+          ).join("");
+          return `
+            <div class="note-item" style="background:${n.color || "#fff099"}">
+              <div>${escapeHtml(n.text || "")}</div>
+              ${n.gifUrl ? `<img src="${escapeHtml(n.gifUrl)}" alt="Attached GIF" loading="lazy" />` : ""}
+              <div class="note-meta">— ${escapeHtml(n.from || "Anonymous")}</div>
+              <div class="reactions">${buttons}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        $("unlockedSection").classList.add("hidden");
       }
-
-      $("copyLinkBtn").onclick = () => copyText(window.location.href);
-      $("openNoteBtn").onclick = () => {
-        $("noteFormCard").classList.remove("hidden");
-        $("successCard").classList.add("hidden");
-        $("noteFormCard").scrollIntoView({ behavior: "smooth" });
-      };
-      $("cancelNoteBtn").onclick = () => $("noteFormCard").classList.add("hidden");
-      $("dropAnotherBtn").onclick = () => {
-        $("successCard").classList.add("hidden");
-        $("noteFormCard").classList.remove("hidden");
-      };
-      const goCreate = () => (window.location.href = window.location.pathname);
-      $("makeOwnBtn").onclick = goCreate;
-      $("footerMakeOwnBtn").onclick = goCreate;
-
-      $("submitNoteBtn").onclick = async () => {
-        const text = $("noteText").value.trim();
-        const from = $("noteFrom").value.trim() || "Anonymous";
-        if (!text) return showToast("Write a prediction first");
-
-        const btn = $("submitNoteBtn");
-        btn.disabled = true;
-        btn.textContent = "Sealing…";
-
-        try {
-          await addDoc(collection(db, "jars", id, "notes"), {
-            text,
-            from,
-            color: selectedColor,
-            createdAt: serverTimestamp()
-          });
-          notes.push({ text, from, color: selectedColor });
-          rebuildPaperBits(notes.length, notes.map((n) => n.color));
-          $("noteCount").textContent = `${notes.length} ${notes.length === 1 ? "paper note" : "paper notes"} inside`;
-          $("noteText").value = "";
-          $("noteFrom").value = "";
-          $("noteFormCard").classList.add("hidden");
-          $("successCard").classList.remove("hidden");
-
-          // Fireworks burst on seal + spin boost
-          const rect = canvas.getBoundingClientRect();
-          spawnFirework(rect.width * 0.28, rect.height * 0.28, 22);
-          spawnFirework(rect.width * 0.72, rect.height * 0.24, 22);
-          spinVelocity = 0.14;
-        } catch (err) {
-          console.error(err);
-          showToast("Could not save note");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Fold & Seal Note";
-        }
-      };
     }
 
-    if (jarId) {
-      loadJar(jarId);
+    $("notesList").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".react-btn");
+      if (!btn || !currentJarId) return;
+      const noteId = btn.dataset.noteId;
+      const emoji = btn.dataset.emoji;
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "jars", currentJarId, "notes", noteId), {
+          [`reactions.${emoji}`]: increment(1)
+        });
+        await loadJar(currentJarId);
+      } catch {
+        toast("Could not react");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("createJarBtn").addEventListener("click", async () => {
+      const name = $("ownerName").value.trim();
+      const unlockDate = $("unlockDate").value;
+      if (!name || !unlockDate) return toast("Enter name and date");
+
+      const codeHash = await hashCode($("jarCode").value.trim());
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 16) || "jar";
+      const id = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
+
+      await setDoc(doc(db, "jars", id), {
+        ownerName: name,
+        unlockDate,
+        codeHash,
+        createdAt: serverTimestamp()
+      });
+
+      const nextUrl = `${window.location.pathname}?jar=${encodeURIComponent(id)}`;
+      window.history.replaceState({}, "", nextUrl);
+      ownerUnlocked = Boolean(codeHash);
+      await loadJar(id);
+      document.querySelector('[data-tab="jar"]').click();
+      toast(`Created ${id}`);
+    });
+
+    $("reopenBtn").addEventListener("click", async () => {
+      const id = $("reopenId").value.trim();
+      if (!id) return toast("Enter Jar ID");
+      const snap = await getDoc(doc(db, "jars", id));
+      if (!snap.exists()) return toast("Jar not found");
+      const data = snap.data();
+      const enteredHash = await hashCode($("reopenCode").value.trim());
+      if (data.codeHash && enteredHash !== data.codeHash) {
+        return toast("Wrong code");
+      }
+      ownerUnlocked = Boolean(data.codeHash);
+      const nextUrl = `${window.location.pathname}?jar=${encodeURIComponent(id)}`;
+      window.history.replaceState({}, "", nextUrl);
+      await loadJar(id);
+      document.querySelector('[data-tab="jar"]').click();
+      toast("Jar opened");
+    });
+
+    $("sendNoteBtn").addEventListener("click", async () => {
+      if (!currentJarId) return toast("Create or open a jar first");
+      const text = $("noteText").value.trim();
+      if (!text) return toast("Write a note first");
+      const from = $("noteFrom").value.trim() || "Anonymous";
+      const gifUrl = safeGifUrl($("noteGif").value);
+
+      await addDoc(collection(db, "jars", currentJarId, "notes"), {
+        text, from, gifUrl, color: selectedColor, reactions: {}, createdAt: serverTimestamp()
+      });
+
+      $("noteText").value = "";
+      $("noteGif").value = "";
+      await loadJar(currentJarId);
+      document.querySelector('[data-tab="jar"]').click();
+      const r = canvas.getBoundingClientRect();
+      burst(r.width * 0.5, r.height * 0.35, 24);
+      vel = 0.14;
+      toast("Note sealed");
+    });
+
+    $("copyBtn").addEventListener("click", async () => {
+      const url = currentJarId
+        ? `${window.location.origin}${window.location.pathname}?jar=${encodeURIComponent(currentJarId)}`
+        : window.location.href;
+      try { await navigator.clipboard.writeText(url); } catch {}
+      toast("Link copied");
+    });
+
+    $("shotBtn").addEventListener("click", async () => {
+      const out = document.createElement("canvas");
+      out.width = 1080;
+      out.height = 1920;
+      const octx = out.getContext("2d");
+
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, out.width, out.height);
+
+      octx.fillStyle = "#ffd84d";
+      octx.fillRect(90, 140, 900, 130);
+      octx.strokeStyle = "#141414";
+      octx.lineWidth = 6;
+      octx.strokeRect(90, 140, 900, 130);
+
+      octx.fillStyle = "#141414";
+      octx.font = "bold 56px Inter, sans-serif";
+      octx.textAlign = "center";
+      octx.fillText($("jarHeading").textContent, 540, 224);
+
+      octx.drawImage(canvas, 90, 360, 900, 760);
+
+      octx.font = "bold 46px Inter, sans-serif";
+      octx.fillText($("noteCounter").textContent, 540, 1240);
+      octx.font = "600 34px Inter, sans-serif";
+      octx.fillText($("unlockLabel").textContent, 540, 1310);
+
+      out.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], "predictions-jar.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "Predictions Jar" });
+            return;
+          } catch {}
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "predictions-jar.png";
+        a.click();
+        toast("Story PNG saved");
+      }, "image/png");
+    });
+
+    if (currentJarId) {
+      loadJar(currentJarId);
+    } else {
+      syncNotesInside([{ color: "#fff099" }, { color: "#ffd6e7" }, { color: "#d4ecff" }]);
     }
   </script>
 </body>
