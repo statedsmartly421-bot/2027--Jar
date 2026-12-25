@@ -66,6 +66,12 @@
       padding: 18px;
     }
 
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 16px 0 12px;
+    }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -134,6 +140,7 @@
     .btn-yellow { background: var(--yellow); color: var(--ink); }
     .btn-light { background: #ffffff; color: var(--ink); border-color: var(--line); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
 
     .info-box {
       font-size: 12.5px;
@@ -448,11 +455,20 @@
       <section id="tab-lock" class="glass hidden">
         <h2 id="lockTitle">Enter Access Code</h2>
         <p class="sub" style="text-align:left; margin-bottom:12px;">
-          Enter your jar’s access code to unlock this tab.
+          Enter this jar’s access code to unlock this tab.
         </p>
         <label for="gateCodeInput">Access Code</label>
         <input id="gateCodeInput" type="password" placeholder="e.g. MAYA-4829" autocapitalize="characters" />
         <button type="button" id="gateUnlockBtn" class="btn btn-yellow">Unlock</button>
+
+        <div class="divider"></div>
+        <p class="sub" style="text-align:left; margin-bottom:10px;">
+          Not your jar? Create your own account or switch to yours.
+        </p>
+        <div class="btn-row">
+          <button type="button" id="gateCreateBtn" class="btn btn-yellow">Create Your Own</button>
+          <button type="button" id="gateSwitchBtn" class="btn btn-light">Switch Account</button>
+        </div>
       </section>
 
       <section id="tab-profile" class="glass hidden">
@@ -488,9 +504,12 @@
         <div class="stat-row"><span>Unlock Date</span><strong id="acctUnlock">—</strong></div>
         <div class="stat-row"><span>Total Visits</span><strong id="acctVisits">0</strong></div>
 
-        <div class="btn-row" style="margin-top:12px;">
+        <div class="btn-stack" style="margin-top:12px;">
           <button type="button" id="acctCopyCodeBtn" class="btn btn-yellow hidden">Copy Code</button>
-          <button type="button" id="signOutBtn" class="btn btn-light">Sign Out</button>
+          <div class="btn-row">
+            <button type="button" id="switchAccountBtn" class="btn btn-light">Switch Account</button>
+            <button type="button" id="signOutBtn" class="btn btn-light">Sign Out</button>
+          </div>
         </div>
       </section>
     </div>
@@ -609,18 +628,16 @@
       } catch { return ""; }
     };
 
-    $("modeSignInBtn").onclick = () => {
-      $("modeSignInBtn").classList.add("active");
-      $("modeCreateBtn").classList.remove("active");
-      $("signInForm").classList.remove("hidden");
-      $("createForm").classList.add("hidden");
-    };
-    $("modeCreateBtn").onclick = () => {
-      $("modeCreateBtn").classList.add("active");
-      $("modeSignInBtn").classList.remove("active");
-      $("createForm").classList.remove("hidden");
-      $("signInForm").classList.add("hidden");
-    };
+    function setAuthMode(mode) {
+      const isCreate = mode === "create";
+      $("modeSignInBtn").classList.toggle("active", !isCreate);
+      $("modeCreateBtn").classList.toggle("active", isCreate);
+      $("signInForm").classList.toggle("hidden", isCreate);
+      $("createForm").classList.toggle("hidden", !isCreate);
+    }
+
+    $("modeSignInBtn").onclick = () => setAuthMode("signin");
+    $("modeCreateBtn").onclick = () => setAuthMode("create");
 
     function refreshAccountCodeUI() {
       if (oneTimeCode) {
@@ -678,6 +695,24 @@
       setActiveTab(target);
       toast("Unlocked");
     };
+
+    function leaveToAuth(mode = "signin", clearUrl = true) {
+      oneTimeCode = null;
+      protectedUnlocked = false;
+      pendingTab = null;
+      if (clearUrl) {
+        currentJarId = "";
+        currentJar = null;
+        if (countdownTimer) clearInterval(countdownTimer);
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+      setAuthMode(mode);
+      showAuth();
+    }
+
+    // Lock Gate buttons: Create Your Own & Switch Account
+    $("gateCreateBtn").onclick = () => leaveToAuth("create", true);
+    $("gateSwitchBtn").onclick = () => leaveToAuth("signin", true);
 
     $("noteSwatches").addEventListener("click", (e) => {
       const sw = e.target.closest(".swatch");
@@ -1028,15 +1063,9 @@
       toast("Code copied");
     };
 
-    $("signOutBtn").onclick = () => {
-      oneTimeCode = null;
-      protectedUnlocked = false;
-      pendingTab = null;
-      currentJarId = "";
-      if (countdownTimer) clearInterval(countdownTimer);
-      window.history.replaceState({}, "", window.location.pathname);
-      showAuth();
-    };
+    // Account tab buttons: Switch Account & Sign Out
+    $("switchAccountBtn").onclick = () => leaveToAuth("signin", true);
+    $("signOutBtn").onclick = () => leaveToAuth("signin", true);
 
     $("storyPngBtn").onclick = async () => {
       const out = document.createElement("canvas");
