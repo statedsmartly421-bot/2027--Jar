@@ -486,6 +486,7 @@
         <div class="stat-row"><span>Jar ID</span><strong id="acctJarId">—</strong></div>
         <div class="stat-row"><span>Access Code</span><strong id="acctCode">Hidden (shown once)</strong></div>
         <div class="stat-row"><span>Unlock Date</span><strong id="acctUnlock">—</strong></div>
+        <div class="stat-row"><span>Total Visits</span><strong id="acctVisits">0</strong></div>
 
         <div class="btn-row" style="margin-top:12px;">
           <button type="button" id="acctCopyCodeBtn" class="btn btn-yellow hidden">Copy Code</button>
@@ -528,7 +529,7 @@
 
     let currentJarId = new URLSearchParams(window.location.search).get("jar") || "";
     let currentJar = null;
-    let oneTimeCode = null;     // only held in memory right after jar creation/login
+    let oneTimeCode = null;
     let protectedUnlocked = false;
     let pendingTab = null;
     let selectedNoteColor = "#fff099";
@@ -638,7 +639,6 @@
       ["jar", "lock", "profile", "account"].forEach((name) => $("tab-" + name).classList.add("hidden"));
 
       if (target === "jar") {
-        // Leaving Profile/Account clears the one-time code and re-locks protected tabs
         oneTimeCode = null;
         protectedUnlocked = false;
         pendingTab = null;
@@ -856,6 +856,17 @@
 
       currentJarId = id;
       currentJar = snap.data();
+
+      // Session-deduped visit counter in Firestore
+      let visitCount = currentJar.visits || 0;
+      const visitKey = `jar_visited_${id}`;
+      if (!sessionStorage.getItem(visitKey)) {
+        sessionStorage.setItem(visitKey, "1");
+        visitCount += 1;
+        updateDoc(doc(db, "jars", id), { visits: increment(1) }).catch(() => {});
+      }
+      $("acctVisits").textContent = visitCount;
+
       selectedProfilePfp = currentJar.pfpColor || "#ffe066";
 
       $("jarTitle").textContent = `${currentJar.ownerName}'s Jar`;
@@ -901,7 +912,7 @@
       return true;
     }
 
-    // Create Jar: shows generated access code ONLY ONCE
+    // Create Jar: shows generated access code ONLY ONCE and initializes visits: 0
     $("createSubmitBtn").onclick = async () => {
       const name = $("newName").value.trim();
       const bio = $("newBio").value.trim();
@@ -916,7 +927,13 @@
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 16) || "jar";
         const id = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
         await setDoc(doc(db, "jars", id), {
-          ownerName: name, bio, unlockDate, pfpColor: selectedCreatePfp, codeHash, createdAt: serverTimestamp()
+          ownerName: name,
+          bio,
+          unlockDate,
+          pfpColor: selectedCreatePfp,
+          codeHash,
+          visits: 0,
+          createdAt: serverTimestamp()
         });
         oneTimeCode = code;
         protectedUnlocked = true;
@@ -931,7 +948,7 @@
       }
     };
 
-    // Sign In: does not save code anywhere; Profile/Account lock again on visit
+    // Sign In
     $("signInSubmitBtn").onclick = async () => {
       const id = $("loginJarId").value.trim();
       const code = $("loginCode").value.trim();
