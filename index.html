@@ -820,7 +820,7 @@
       $("noteCountLabel").textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"} sealed`;
 
       const unlockedByDate = Date.now() >= new Date(`${currentJar.unlockDate}T00:00:00`).getTime();
-      if ((unlockedByDate || ownerUnlocked) && notes.length > 0) {
+      if (unlockedByDate && notes.length > 0) {
         $("unlockedBox").classList.remove("hidden");
         $("notesList").innerHTML = notes.map((n) => {
           const rx = n.reactions || {};
