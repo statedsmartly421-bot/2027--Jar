@@ -2,23 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Predictions Jar</title>
-  <!-- Favicon matching your cartoon jar -->
-  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="16" rx="6" fill="%23ffe066" stroke="%23111" stroke-width="5"/><line x1="38" y1="12" x2="38" y2="20" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="12" x2="50" y2="20" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="62" y1="12" x2="62" y2="20" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><rect x="30" y="23" width="40" height="10" rx="3" fill="%23e8f3fc" stroke="%23111" stroke-width="5"/><rect x="18" y="31" width="64" height="60" rx="18" fill="%23f0f7ff" stroke="%23111" stroke-width="5"/><rect x="27" y="42" width="7" height="34" rx="3.5" fill="%23ffffff"/></svg>' />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="26" y="8" width="48" height="17" rx="6" fill="%23ffe066" stroke="%23111" stroke-width="5"/><line x1="38" y1="12" x2="38" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="12" x2="50" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><line x1="62" y1="12" x2="62" y2="21" stroke="%23111" stroke-width="3.5" stroke-linecap="round"/><rect x="29" y="24" width="42" height="10" rx="3" fill="%23e8f3fc" stroke="%23111" stroke-width="5"/><rect x="17" y="32" width="66" height="59" rx="19" fill="%23f0f7ff" stroke="%23111" stroke-width="5"/><rect x="26" y="43" width="7" height="34" rx="3.5" fill="%23ffffff"/></svg>' />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink: #111111;
-      --muted: #5b5b63;
+      --muted: #5a5a60;
       --yellow: #ffe066;
-      --glass: rgba(255, 255, 255, 0.68);
-      --glass-strong: rgba(255, 255, 255, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --line: rgba(17, 17, 17, 0.14);
-      --shadow: 0 18px 45px rgba(17, 17, 17, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --line: rgba(17, 17, 17, 0.16);
+      --glass: rgba(255, 255, 255, 0.82);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,14 +23,11 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 224, 102, 0.42), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(186, 226, 255, 0.45), transparent 46%),
-        radial-gradient(circle at 50% 90%, rgba(255, 214, 231, 0.35), transparent 45%),
-        #fbfbfd;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+      touch-action: pan-y;
     }
 
     .page {
@@ -47,13 +40,12 @@
       gap: 14px;
     }
 
-    h1, h2, h3 {
+    h1, h2 {
       margin: 0;
       font-family: "Fraunces", Georgia, serif;
       letter-spacing: -0.02em;
     }
-
-    h1 { font-size: 28px; font-weight: 900; text-align: center; }
+    h1 { font-size: 27px; font-weight: 900; text-align: center; }
     h2 { font-size: 20px; font-weight: 800; }
 
     .sub {
@@ -64,22 +56,20 @@
       text-align: center;
     }
 
-    /* Liquid Glass Card */
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: var(--shadow);
     }
 
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(17, 17, 17, 0.06);
+      background: #f3f3f5;
       border-radius: 14px;
       padding: 4px;
       margin-bottom: 16px;
@@ -96,18 +86,17 @@
       color: var(--muted);
       cursor: pointer;
     }
-
     .mode-btn.active {
       background: #ffffff;
       color: var(--ink);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: #2b2b30;
+      color: #222;
       margin-bottom: 5px;
     }
 
@@ -118,75 +107,81 @@
     textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.78);
+      background: #ffffff;
       border: 1.5px solid var(--line);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 11px 13px;
       margin-bottom: 12px;
       outline: none;
     }
-
-    input:focus, textarea:focus {
-      border-color: var(--ink);
-      background: #ffffff;
-    }
-
-    textarea { min-height: 82px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--ink); }
+    textarea { min-height: 80px; resize: none; }
 
     .btn {
       width: 100%;
       border: 1.5px solid var(--ink);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 12px 14px;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease;
     }
-
     .btn:active { transform: scale(0.98); }
     .btn-yellow { background: var(--yellow); color: var(--ink); }
-    .btn-light { background: rgba(255, 255, 255, 0.85); color: var(--ink); border-color: var(--line); }
+    .btn-light { background: #ffffff; color: var(--ink); border-color: var(--line); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .warn-box {
-      font-size: 12px;
-      color: #5c4300;
-      background: rgba(255, 224, 102, 0.35);
-      border: 1px solid rgba(180, 130, 0, 0.35);
+    .info-box {
+      font-size: 12.5px;
+      color: #333;
+      background: #fffbeb;
+      border: 1px solid #ecd476;
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       line-height: 1.4;
       margin-bottom: 12px;
     }
 
-    /* Mini Jar PFP */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 12px 0 10px;
+    }
+    .cd-box {
+      background: #fafafa;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .cd-num { font-size: 17px; font-weight: 800; }
+    .cd-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+
     .pfp-grid {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-
     .pfp-choice {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
-      border: 2px solid transparent;
-      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid var(--line);
+      background: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
       padding: 4px;
     }
-
     .pfp-choice.active {
       border-color: var(--ink);
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #fffbeb;
+      box-shadow: 0 0 0 2px var(--ink);
     }
 
     .owner-row {
@@ -195,11 +190,10 @@
       gap: 12px;
       margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fafafa;
+      border: 1.5px solid var(--line);
     }
-
     .owner-pfp {
       width: 46px;
       height: 46px;
@@ -207,42 +201,23 @@
       display: grid;
       place-items: center;
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: 13px;
       border: 1.5px solid var(--ink);
     }
+    .owner-name { font-family: "Fraunces", Georgia, serif; font-size: 16px; font-weight: 800; }
+    .owner-bio { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
-    .owner-name {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .owner-bio {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    /* Jar Canvas */
     .stage-wrap {
       position: relative;
       width: 100%;
-      height: 300px;
-      border-radius: 20px;
+      height: 295px;
+      border-radius: 18px;
       border: 1.5px solid var(--line);
-      background: radial-gradient(circle at 50% 25%, #ffffff 0%, rgba(242, 248, 255, 0.75) 100%);
+      background: #ffffff;
       overflow: hidden;
       touch-action: none;
     }
-
-    canvas#jarCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-    }
-    canvas#jarCanvas:active { cursor: grabbing; }
+    canvas#jarCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
 
     .stage-bar {
       display: flex;
@@ -266,7 +241,7 @@
     .notes-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .note-item {
       border: 1.5px solid var(--ink);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 12px;
       color: var(--ink);
     }
@@ -297,14 +272,13 @@
       align-items: center;
       padding: 11px 12px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
+      background: #fafafa;
+      border: 1.5px solid var(--line);
       margin-bottom: 8px;
       font-size: 13px;
     }
     .stat-row strong { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; }
 
-    /* Bottom Liquid Glass Tabs */
     .bottom-nav {
       position: fixed;
       left: 50%;
@@ -316,32 +290,26 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       padding: 6px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.09);
       z-index: 40;
     }
-
     .nav-tab {
       border: none;
       background: transparent;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 10px 6px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 800;
-      color: #555;
+      color: var(--muted);
       cursor: pointer;
     }
-
-    .nav-tab.active {
-      background: var(--yellow);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
+    .nav-tab.active { background: var(--yellow); color: var(--ink); }
 
     .toast {
       position: fixed;
@@ -365,7 +333,7 @@
 </head>
 <body>
   <main class="page">
-    <!-- ENTRY / AUTH GATE (LIQUID GLASS) -->
+    <!-- ENTRY SCREEN -->
     <section id="authView" class="glass">
       <div style="display:flex; justify-content:center; margin-bottom:10px;" id="authLogo"></div>
       <h1>Predictions Jar</h1>
@@ -376,33 +344,28 @@
         <button type="button" class="mode-btn" id="modeCreateBtn">Create Jar</button>
       </div>
 
-      <!-- SIGN IN -->
       <div id="signInForm">
         <label for="loginJarId">Jar ID</label>
-        <input id="loginJarId" type="text" placeholder="maya-a1b2" />
+        <input id="loginJarId" type="text" placeholder="maya-a1b2" autocapitalize="none" />
 
         <label for="loginCode">Access Code</label>
-        <input id="loginCode" type="password" placeholder="Enter your access code" />
+        <input id="loginCode" type="password" placeholder="e.g. MAYA-4829" autocapitalize="characters" />
 
         <button type="button" id="signInSubmitBtn" class="btn btn-yellow">Sign In</button>
       </div>
 
-      <!-- CREATE JAR -->
       <div id="createForm" class="hidden">
         <label for="newName">Name / Username</label>
         <input id="newName" type="text" maxlength="28" placeholder="Maya" />
 
         <label for="newBio">Short Bio (optional)</label>
-        <input id="newBio" type="text" maxlength="80" placeholder="Drop your wildest predictions" />
+        <input id="newBio" type="text" maxlength="80" placeholder="Drop your predictions" />
 
         <label for="newUnlockDate">Unlock Date</label>
         <input id="newUnlockDate" type="date" value="2027-01-01" />
 
-        <label for="newAccessCode">Access Code (required)</label>
-        <input id="newAccessCode" type="password" maxlength="32" placeholder="e.g. maya-27" />
-
-        <div class="warn-box">
-          <strong>Do not forget your access code.</strong> Save it in your Notes app—you’ll need it with your Jar ID to sign back in.
+        <div class="info-box">
+          Your access code is auto-generated when you create the jar. <strong>Do not forget it</strong>—save it in your Account tab or Notes.
         </div>
 
         <label>Pick your jar PFP color</label>
@@ -414,13 +377,19 @@
 
     <!-- MAIN APP -->
     <div id="appView" class="hidden">
-      <!-- TAB 1: JAR (+ NOTES BELOW) -->
       <section id="tab-jar" style="display:flex; flex-direction:column; gap:14px;">
         <div class="glass">
           <h1 id="jarTitle" style="font-size:25px;">Predictions Jar</h1>
           <p id="jarSubtitle" class="sub">Drag to spin. Tap for fireworks.</p>
 
-          <div class="stage-wrap" style="margin-top:12px;">
+          <div class="countdown">
+            <div class="cd-box"><div class="cd-num" id="cdDays">0</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdHours">0</div><div class="cd-lbl">Hrs</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdMins">0</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdSecs">0</div><div class="cd-lbl">Sec</div></div>
+          </div>
+
+          <div class="stage-wrap">
             <canvas id="jarCanvas"></canvas>
           </div>
 
@@ -443,7 +412,6 @@
           </div>
         </div>
 
-        <!-- SCROLL DOWN: WRITE A NOTE -->
         <div class="glass">
           <h2>Drop a Note</h2>
           <p class="sub" style="text-align:left; margin-bottom:10px;">Sealed inside until unlock day.</p>
@@ -469,14 +437,12 @@
           <button type="button" id="sendNoteBtn" class="btn btn-yellow">Seal Note</button>
         </div>
 
-        <!-- UNLOCKED NOTES -->
         <div id="unlockedBox" class="glass hidden">
           <h2>Unlocked Notes</h2>
           <div id="notesList" class="notes-list"></div>
         </div>
       </section>
 
-      <!-- TAB 2: PROFILE -->
       <section id="tab-profile" class="glass hidden">
         <h2>Profile</h2>
         <p class="sub" style="text-align:left; margin-bottom:14px;">Customize your name, bio, and jar PFP color.</p>
@@ -497,28 +463,26 @@
         <button type="button" id="saveProfileBtn" class="btn btn-yellow">Save Profile</button>
       </section>
 
-      <!-- TAB 3: ACCOUNT -->
       <section id="tab-account" class="glass hidden">
         <h2>Account</h2>
         <p class="sub" style="text-align:left; margin-bottom:12px;">Your jar details and access info.</p>
 
-        <div class="warn-box">
-          <strong>Do not forget your access code.</strong> Screenshot or save it somewhere safe so you can always get back in.
+        <div class="info-box">
+          <strong>Do not forget your access code.</strong> Save it somewhere safe so you can always sign back in.
         </div>
 
         <div class="stat-row"><span>Jar ID</span><strong id="acctJarId">—</strong></div>
-        <div class="stat-row"><span>Access Code</span><strong id="acctCode">Saved locally</strong></div>
+        <div class="stat-row"><span>Access Code</span><strong id="acctCode">—</strong></div>
         <div class="stat-row"><span>Unlock Date</span><strong id="acctUnlock">—</strong></div>
 
         <div class="btn-row" style="margin-top:12px;">
-          <button type="button" id="acctCopyIdBtn" class="btn btn-yellow">Copy Jar ID</button>
-          <button type="button" id="signOutBtn" class="btn btn-light">Switch / Sign Out</button>
+          <button type="button" id="acctCopyCodeBtn" class="btn btn-yellow">Copy Code</button>
+          <button type="button" id="signOutBtn" class="btn btn-light">Sign Out</button>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- BOTTOM LIQUID GLASS TABS -->
   <nav id="bottomNav" class="bottom-nav hidden" aria-label="Navigation">
     <button type="button" class="nav-tab active" data-tab="jar">Jar</button>
     <button type="button" class="nav-tab" data-tab="profile">Profile</button>
@@ -552,11 +516,11 @@
 
     let currentJarId = new URLSearchParams(window.location.search).get("jar") || "";
     let currentJar = null;
-    let currentNotes = [];
     let ownerUnlocked = false;
     let selectedNoteColor = "#fff099";
     let selectedCreatePfp = PFP_COLORS[0];
     let selectedProfilePfp = PFP_COLORS[0];
+    let countdownTimer = null;
 
     function miniJarSvg(lidColor = "#ffe066", size = 34) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -570,9 +534,9 @@
       </svg>`;
     }
 
-    $("authLogo").innerHTML = miniJarSvg("#ffe066", 64);
+    $("authLogo").innerHTML = miniJarSvg("#ffe066", 62);
 
-    function renderPfpGrid(containerId, activeColor, onPick) {
+    function paintPfpGrid(containerId, activeColor, onSelect) {
       const box = $(containerId);
       box.innerHTML = PFP_COLORS.map((c) =>
         `<button type="button" class="pfp-choice ${c === activeColor ? "active" : ""}" data-color="${c}">${miniJarSvg(c, 32)}</button>`
@@ -580,14 +544,22 @@
       box.onclick = (e) => {
         const btn = e.target.closest(".pfp-choice");
         if (!btn) return;
-        onPick(btn.dataset.color);
+        onSelect(btn.dataset.color);
       };
     }
 
-    renderPfpGrid("createPfpGrid", selectedCreatePfp, (c) => {
-      selectedCreatePfp = c;
-      renderPfpGrid("createPfpGrid", selectedCreatePfp, arguments.callee);
-    });
+    function updateCreatePfpGrid(color) {
+      selectedCreatePfp = color;
+      paintPfpGrid("createPfpGrid", selectedCreatePfp, updateCreatePfpGrid);
+    }
+
+    function updateProfilePfpGrid(color) {
+      selectedProfilePfp = color;
+      $("profilePreviewPfp").innerHTML = miniJarSvg(color, 52);
+      paintPfpGrid("profilePfpGrid", selectedProfilePfp, updateProfilePfpGrid);
+    }
+
+    updateCreatePfpGrid(selectedCreatePfp);
 
     const toast = (msg) => {
       const t = $("toast");
@@ -603,9 +575,15 @@
     };
 
     const hashCode = async (str) => {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str || ""));
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode((str || "").trim().toUpperCase()));
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
     };
+
+    function generateAccessCode(name) {
+      const prefix = (name || "JAR").replace(/[^a-zA-Z]/g, "").slice(0, 4).toUpperCase() || "JAR";
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `${prefix}-${num}`;
+    }
 
     const safeGifUrl = (raw) => {
       const val = (raw || "").trim();
@@ -616,7 +594,6 @@
       } catch { return ""; }
     };
 
-    // Auth view mode toggle
     $("modeSignInBtn").onclick = () => {
       $("modeSignInBtn").classList.add("active");
       $("modeCreateBtn").classList.remove("active");
@@ -630,19 +607,18 @@
       $("signInForm").classList.add("hidden");
     };
 
-    // Bottom navigation tabs
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t === btn));
-        ["jar", "profile", "account"].forEach((name) => {
-          $("tab-" + name).classList.toggle("hidden", name !== target);
-        });
-        if (target === "jar") resizeCanvas();
+    function setActiveTab(target) {
+      document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
+      ["jar", "profile", "account"].forEach((name) => {
+        $("tab-" + name).classList.toggle("hidden", name !== target);
       });
+      if (target === "jar") requestAnimationFrame(resizeCanvas);
+    }
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
     });
 
-    // Note color swatches
     $("noteSwatches").addEventListener("click", (e) => {
       const sw = e.target.closest(".swatch");
       if (!sw) return;
@@ -651,7 +627,7 @@
       selectedNoteColor = sw.dataset.color;
     });
 
-    // 3D Cartoon Jar Canvas (styled like IMG_0695.jpeg)
+    // 3D Cartoon Jar Canvas
     const canvas = $("jarCanvas");
     const ctx = canvas.getContext("2d");
     let spin = 0, vel = 0.006, dragging = false, lastX = 0;
@@ -708,11 +684,9 @@
       const bot = top + jh;
       const lidColor = (currentJar && currentJar.pfpColor) || "#ffe066";
 
-      // Ground shadow
       ctx.fillStyle = "rgba(17, 24, 39, 0.09)";
       ctx.beginPath(); ctx.ellipse(cx, bot + 14, jw * 0.54, 10, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Glass body gradient (matching uploaded jar)
       const grad = ctx.createLinearGradient(cx - jw / 2, 0, cx + jw / 2, 0);
       grad.addColorStop(0, "#eef6ff");
       grad.addColorStop(0.28, "#ffffff");
@@ -724,7 +698,6 @@
       ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.roundRect(cx - jw / 2, top, jw, jh, 36); ctx.fill(); ctx.stroke();
 
-      // Folded notes inside
       const sorted = notesInside.map((p) => {
         const th = p.angle + spin;
         return { ...p, depth: Math.cos(th), x: cx + Math.sin(th) * (jw * 0.34 * p.r), yPos: bot - 28 - p.y };
@@ -744,21 +717,17 @@
         ctx.restore();
       }
 
-      // Vertical white shine stripe
       ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
       ctx.beginPath(); ctx.roundRect(cx - jw / 2 + 16, top + 28, 12, jh - 68, 6); ctx.fill();
 
-      // Re-stroke body outline cleanly over notes
       ctx.strokeStyle = "#111111";
       ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.roundRect(cx - jw / 2, top, jw, jh, 36); ctx.stroke();
 
-      // Neck
       const nw = jw * 0.68;
       ctx.fillStyle = "#eaf4ff";
       ctx.beginPath(); ctx.roundRect(cx - nw / 2, top - 16, nw, 20, 6); ctx.fill(); ctx.stroke();
 
-      // Ridged yellow (or PFP color) lid
       const lw = jw * 0.78;
       ctx.fillStyle = lidColor;
       ctx.beginPath(); ctx.roundRect(cx - lw / 2, top - 48, lw, 34, 12); ctx.fill(); ctx.stroke();
@@ -794,11 +763,25 @@
     window.addEventListener("resize", resizeCanvas);
     loop();
 
+    function startCountdown(dateStr) {
+      const target = new Date(`${dateStr}T00:00:00`).getTime();
+      const tick = () => {
+        const diff = Math.max(0, target - Date.now());
+        $("cdDays").textContent = Math.floor(diff / 86400000);
+        $("cdHours").textContent = Math.floor((diff % 86400000) / 3600000);
+        $("cdMins").textContent = Math.floor((diff % 3600000) / 60000);
+        $("cdSecs").textContent = Math.floor((diff % 60000) / 1000);
+      };
+      tick();
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(tick, 1000);
+    }
+
     function showApp() {
       $("authView").classList.add("hidden");
       $("appView").classList.remove("hidden");
       $("bottomNav").classList.remove("hidden");
-      resizeCanvas();
+      setActiveTab("jar");
     }
 
     function showAuth() {
@@ -809,7 +792,7 @@
 
     async function loadJar(id) {
       const snap = await getDoc(doc(db, "jars", id));
-      if (!snap.exists()) { toast("Jar not found"); showAuth(); return; }
+      if (!snap.exists()) { toast("Jar not found"); showAuth(); return false; }
 
       currentJarId = id;
       currentJar = snap.data();
@@ -820,30 +803,26 @@
       $("jarOwnerName").textContent = currentJar.ownerName;
       $("jarOwnerBio").textContent = currentJar.bio || "Drop a prediction below.";
       $("jarOwnerPfp").innerHTML = miniJarSvg(selectedProfilePfp, 30);
+      startCountdown(currentJar.unlockDate);
 
       $("profName").value = currentJar.ownerName || "";
       $("profBio").value = currentJar.bio || "";
-      $("profilePreviewPfp").innerHTML = miniJarSvg(selectedProfilePfp, 52);
-      renderPfpGrid("profilePfpGrid", selectedProfilePfp, (c) => {
-        selectedProfilePfp = c;
-        $("profilePreviewPfp").innerHTML = miniJarSvg(c, 52);
-        renderPfpGrid("profilePfpGrid", c, arguments.callee);
-      });
+      updateProfilePfpGrid(selectedProfilePfp);
 
       $("acctJarId").textContent = id;
       $("acctUnlock").textContent = currentJar.unlockDate;
       const savedCode = localStorage.getItem(`jar_code_${id}`);
-      $("acctCode").textContent = savedCode ? savedCode : "Protected (hashed)";
+      $("acctCode").textContent = savedCode || "Protected (hashed)";
 
       const notesSnap = await getDocs(query(collection(db, "jars", id, "notes"), orderBy("createdAt", "asc")));
-      currentNotes = notesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      syncNotesInside(currentNotes);
-      $("noteCountLabel").textContent = `${currentNotes.length} ${currentNotes.length === 1 ? "note" : "notes"} sealed`;
+      const notes = notesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      syncNotesInside(notes);
+      $("noteCountLabel").textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"} sealed`;
 
       const unlockedByDate = Date.now() >= new Date(`${currentJar.unlockDate}T00:00:00`).getTime();
-      if ((unlockedByDate || ownerUnlocked) && currentNotes.length > 0) {
+      if ((unlockedByDate || ownerUnlocked) && notes.length > 0) {
         $("unlockedBox").classList.remove("hidden");
-        $("notesList").innerHTML = currentNotes.map((n) => {
+        $("notesList").innerHTML = notes.map((n) => {
           const rx = n.reactions || {};
           const btns = EMOJIS.map((em) =>
             `<button type="button" class="react-btn" data-note-id="${escapeHtml(n.id)}" data-emoji="${em}">${em} ${rx[em] || 0}</button>`
@@ -860,19 +839,20 @@
       }
 
       showApp();
+      return true;
     }
 
-    // Create Jar
+    // Create Jar with auto-generated access code
     $("createSubmitBtn").onclick = async () => {
       const name = $("newName").value.trim();
       const bio = $("newBio").value.trim();
       const unlockDate = $("newUnlockDate").value;
-      const code = $("newAccessCode").value.trim();
-      if (!name || !unlockDate || !code) return toast("Fill in name, date & code");
+      if (!name || !unlockDate) return toast("Fill in name and date");
 
       const btn = $("createSubmitBtn");
       btn.disabled = true; btn.textContent = "Creating…";
       try {
+        const code = generateAccessCode(name);
         const codeHash = await hashCode(code);
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 16) || "jar";
         const id = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
@@ -883,7 +863,8 @@
         ownerUnlocked = true;
         window.history.replaceState({}, "", `${window.location.pathname}?jar=${encodeURIComponent(id)}`);
         await loadJar(id);
-        toast(`Created ${id}`);
+        setActiveTab("account");
+        toast(`Code: ${code}`);
       } catch (err) {
         console.error(err);
         toast("Could not create jar");
@@ -898,21 +879,26 @@
       const code = $("loginCode").value.trim();
       if (!id || !code) return toast("Enter Jar ID and code");
 
+      const btn = $("signInSubmitBtn");
+      btn.disabled = true; btn.textContent = "Signing in…";
       try {
         const snap = await getDoc(doc(db, "jars", id));
         if (!snap.exists()) return toast("Jar not found");
         const data = snap.data();
         const entered = await hashCode(code);
         if (data.codeHash && entered !== data.codeHash) return toast("Wrong access code");
-        localStorage.setItem(`jar_code_${id}`, code);
+        localStorage.setItem(`jar_code_${id}`, code.toUpperCase());
         ownerUnlocked = true;
         window.history.replaceState({}, "", `${window.location.pathname}?jar=${encodeURIComponent(id)}`);
         await loadJar(id);
         toast("Signed in");
-      } catch { toast("Sign in failed"); }
+      } catch {
+        toast("Sign in failed");
+      } finally {
+        btn.disabled = false; btn.textContent = "Sign In";
+      }
     };
 
-    // Save Profile
     $("saveProfileBtn").onclick = async () => {
       if (!currentJarId) return;
       const ownerName = $("profName").value.trim();
@@ -925,7 +911,6 @@
       } catch { toast("Could not save profile"); }
     };
 
-    // Seal Note
     $("sendNoteBtn").onclick = async () => {
       if (!currentJarId) return;
       const text = $("noteText").value.trim();
@@ -945,7 +930,6 @@
       } catch { toast("Could not save note"); }
     };
 
-    // Emoji reactions
     $("notesList").addEventListener("click", async (e) => {
       const btn = e.target.closest(".react-btn");
       if (!btn || !currentJarId) return;
@@ -963,14 +947,17 @@
       toast("Link copied");
     };
 
-    $("acctCopyIdBtn").onclick = async () => {
-      try { await navigator.clipboard.writeText(currentJarId); } catch {}
-      toast("Jar ID copied");
+    $("acctCopyCodeBtn").onclick = async () => {
+      const code = localStorage.getItem(`jar_code_${currentJarId}`) || "";
+      if (!code) return toast("No code saved on device");
+      try { await navigator.clipboard.writeText(code); } catch {}
+      toast("Code copied");
     };
 
     $("signOutBtn").onclick = () => {
       ownerUnlocked = false;
       currentJarId = "";
+      if (countdownTimer) clearInterval(countdownTimer);
       window.history.replaceState({}, "", window.location.pathname);
       showAuth();
     };
